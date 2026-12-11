@@ -1,0 +1,6 @@
+# packages used by the scripts in paper_experiments/ and by the tests of the toolbox
+numpy
+scipy
+matplotlib
+mpmath
+pytest

@@ -1,0 +1,85 @@
+[1] planar7: max |closed form - reference code| = 5.11e-15   (s knots diff 8.9e-15)
+[1] spatial7: max |closed form - reference code| = 5.33e-15   (s knots diff 4.0e-15)
+[2] analytic vs finite-difference derivative error: {'vel': 4.4751791827835063e-07, 'acc': 8.784027684782814e-06, 'jerk': 0.0002490017564014124}
+[3] T=1.00  jumps: pos 1.3e-09 vel 1.8e-09 acc 3.9e-09 jerk 3.86 | sdot 0.333333 (pred 0.333333) |sddot| 0.0e+00
+[3] T=2.50  jumps: pos 1.8e-09 vel 6.9e-10 acc 1.3e-08 jerk 4.97 | sdot 0.333333 (pred 0.333333) |sddot| 2.9e-09
+[3] T=4.00  jumps: pos 2.3e-09 vel 4.4e-09 acc 1.5e-07 jerk 150 | sdot 0.643493 (pred 0.643493) |sddot| 8.4e-08
+[3] T=4.50  jumps: pos 1.7e-09 vel 1.1e-09 acc 1.6e-07 jerk 151 | sdot 0.418628 (pred 0.418628) |sddot| 7.6e-08
+[3] T=6.00  jumps: pos 7.8e-10 vel 2.3e-09 acc 6.4e-09 jerk 6.21 | sdot 0.418628 (pred 0.418628) |sddot| 2.3e-10
+[3b] reference      dt=0.004: dv=0.0590 da=1.882  dt=0.002: dv=0.0276 da=0.957  dt=0.001: dv=0.0135 da=0.482  dt=0.0005: dv=0.0066 da=0.242
+[3b] uniform_knots  dt=0.004: dv=0.8438 da=3.060  dt=0.002: dv=0.8434 da=2.162  dt=0.001: dv=0.8433 da=1.836  dt=0.0005: dv=0.8432 da=1.734
+[4] {
+ "trials": 10000,
+ "segments": 44804,
+ "violations": 0,
+ "max_gap_ratio": 97.2943008246844,
+ "min_xi_x": 0.00011598093443410118,
+ "min_margin_over_lower_bound": 0.0,
+ "max_interp_err": 3.552713678800501e-15,
+ "hull_tested": 24804,
+ "hull_violations": 0,
+ "slab_violations": 0,
+ "chord_progress_violations": 0,
+ "bound_over_actual_interior": {
+  "vel": {
+   "n": 24804,
+   "median": 1.6365908382362617,
+   "p95": 1.9158494719617725,
+   "min": 1.000883898304486,
+   "max": 2.0256733625486683
+  },
+  "acc": {
+   "n": 24804,
+   "median": 2.2167754542442646,
+   "p95": 3.0717367346283484,
+   "min": 1.0152414916158299,
+   "max": 3.362402448943187
+  },
+  "jerk": {
+   "n": 24804,
+   "median": 2.5200940365973805,
+   "p95": 4.049635718101058,
+   "min": 1.0206201551521372,
+   "max": 4.403170811247996
+  }
+ },
+ "chord_over_8_violations": 0,
+ "max_chord_distance_ratio": 0.12499999999816375,
+ "bound_over_actual": {
+  "vel": {
+   "median": 1.3800590696712813,
+   "p95": 1.8748480795401763,
+   "min": 1.000000000745781,
+   "max": 2.0256733625486683
+  },
+  "acc": {
+   "median": 1.086903300644373,
+   "p95": 3.0104632718165014,
+   "min": 0.9999999999999996,
+   "max": 3.362402448943187
+  },
+  "jerk": {
+   "median": 1.1514836298087687,
+   "p95": 3.9714945550304996,
+   "min": 1.0030073636987746,
+   "max": 4.403170811247996
+  }
+ },
+ "timelaw_actual_over_bound": {
+  "k1": {
+   "median": 0.6527652211280404,
+   "max": 0.9999868370670119
+  },
+  "k2": {
+   "median": 0.684117930842572,
+   "max": 0.9999810634700663
+  },
+  "k3": {
+   "median": 0.5873223991217669,
+   "max": 0.999989135904788
+  }
+ }
+}
+[5] {'end_speed': 0.0, 'end_acc': 0.0, 'interp_err': 0.0, 'jump_vel': 2.2897934659947507e-09, 'jump_acc': 9.314008462818158e-09}
+[6] {'vel': 5.329070518200751e-15, 'acc': 4.707345624410664e-14, 'jerk': 1.6715517858756357e-12}
+[7] {'via_vel': 3.3306690738754696e-16, 'via_acc': 1.9984014443252818e-15, 'e_identity': 1.3322676295501878e-15, 'jerk_right': 3.552713678800501e-15, 'jerk_left': 3.552713678800501e-15}

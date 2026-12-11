@@ -1,0 +1,35 @@
+{
+ "kappa1": {
+  "value": 0.9280972450961724,
+  "bound_outside_neighbourhood": 0.8990126129409927,
+  "max_minus_A1_below": 0.9184232444071293
+ },
+ "kappa3": {
+  "value": 50.41321980490211,
+  "bound_outside_neighbourhood": 48.30222778166722,
+  "max_abs_A3_below": 43.97071199687269
+ },
+ "gamma3": {
+  "value": 14.804406601634037,
+  "bound_outside_neighbourhood": 13.982363929600194
+ },
+ "eps2": {
+  "value": 2.5707963267948966,
+  "bound_outside_neighbourhood": 2.4784008056947426
+ },
+ "eps3": {
+  "value": 20.804406601634035,
+  "bound_outside_neighbourhood": 20.39992451090189
+ },
+ "upper_roundings": {
+  "kappa2": 5.9628,
+  "gamma2": 1.7775,
+  "eps1": 0.3987
+ },
+ "vertices": {
+  "xi1_other_vertices_below": 1.8994911569679567,
+  "xi2_all_below": 6.5272,
+  "xi3_interior_bound": 49.075033856299015,
+  "kappa2_hat_upper": 6.5272
+ }
+}

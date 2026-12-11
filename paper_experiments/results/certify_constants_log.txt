@@ -1,0 +1,8 @@
+kappa_1 = 0.9280972451: -A'(x)-A'(1-x) <= 0.8990 on [0,0.45], concave on [0.45,0.55]; -A' <= 0.9184
+kappa_3 = 50.4132198049: |A'''(x)+A'''(1-x)| <= 48.302 on [0.02,0.5], monotone on [0,0.02]; |A'''| <= 43.971
+gamma_3 = 14.8044066016: |g'''| <= 13.982 on [0.02,0.98], monotone near both ends
+eps_2 = 2.5707963268: |E''(x)|+|E''(1-x)| <= 2.4784 on [0,0.4], concave on [0.4,0.6]
+eps_3 = 20.8044066016: |E'''(x)|+|E'''(1-x)| <= 20.400 on [0.02,0.5], decreasing on [0,0.02]
+kappa_2 < 5.9628, gamma_2 < 1.7775, eps_1 < 0.3987: certified
+16 vertices: xi' <= 1.8995 < 1.90 except for l=r=1, a=abar=0 (which gives 1+kappa_1); |xi''| < 6.5272 (kappa_2_hat); |xi'''| <= 49.075 on [0.02,0.98] and <= kappa_3 near the ends
+ALL CERTIFIED
