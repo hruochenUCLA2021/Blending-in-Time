@@ -101,8 +101,8 @@ Both classes have the same interface.
 | `via_velocities()`, `via_accelerations()` | Velocity and acceleration at the prescribed times, without sampling. |
 | `joint_jumps()` | Difference between the left and right limits at every joint. Useful to confirm C² continuity on your own data. |
 | `rate_bounds()` | Proved lower and upper bounds on the parameter rate (relative to the mean rate of the segment) and on its next two derivatives. |
-| `kinematic_bounds()` | Proved upper bounds on speed, acceleration and jerk for every segment. |
-| `time_scale_for(v_max, a_max, j_max)` | A factor that slows the motion down uniformly so that the given limits are guaranteed. |
+| `kinematic_bounds()` | Proved upper bounds on speed, acceleration and jerk for every segment. With `per_axis=True` the bounds are given for every coordinate separately, for example for every joint of a robot. |
+| `time_scale_for(v_max, a_max, j_max)` | A factor that slows the motion down uniformly so that the given limits are guaranteed. A limit can be one number (for the norm) or one value per coordinate (for example per joint). |
 | `scaled(c)` | The same motion with all durations multiplied by `c`. |
 | `with_times(times)` | The same path with other prescribed times. |
 | `enclosure(k)` | Points whose convex hull contains segment `k` of the motion for every choice of the times. |
@@ -119,6 +119,7 @@ Both classes have the same interface.
 | Enclosure | `enclosure` |
 | Segment in closed form; speed, acceleration and jerk bounds | `YukselTrajectory.path`, `kinematic_bounds` |
 | Uniform time scaling | `scaled`, `time_scale_for` |
+| Bounds per coordinate and per joint | `kinematic_bounds(per_axis=True)`, `time_scale_for` with one limit per joint, `enclosure` |
 | Rest-to-rest ends and the bounds on the two modified segments | `ends="rest"`, `rate_bounds`, `kinematic_bounds` |
 | Closed curves | `closed=True` |
 | G² joint data β₁, β₂ | `joint_data`, `G2Trajectory.joints` |

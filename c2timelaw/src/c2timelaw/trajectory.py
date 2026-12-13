@@ -8,9 +8,10 @@ from .timelaw import RateBounds  # noqa: F401  (re-exported)
 __all__ = ["Trajectory", "KinematicBounds"]
 
 KinematicBounds = namedtuple("KinematicBounds", "speed acceleration jerk")
-KinematicBounds.__doc__ = """Upper bounds on the norms of velocity, acceleration and jerk.
+KinematicBounds.__doc__ = """Upper bounds on velocity, acceleration and jerk.
 
-Each field is an array with one entry per segment."""
+Bounds on the norms: each field is an array with one entry per segment.
+Bounds per coordinate (``per_axis=True``): each field has the shape (n_segments, dim)."""
 
 _NAMES = ("position", "velocity", "acceleration", "jerk")
 
@@ -200,22 +201,30 @@ class Trajectory:
         """
         return self.law.rate_bounds()
 
-    def kinematic_bounds(self):
+    def kinematic_bounds(self, per_axis=False):
         """Upper bounds on speed, acceleration and jerk of every segment.
 
         Evaluated in closed form with O(1) operations per segment
-        (:class:`KinematicBounds`).
+        (:class:`KinematicBounds`).  By default the bounds are on the Euclidean
+        norms of velocity, acceleration and jerk, and each field has one entry
+        per segment.  With ``per_axis=True`` the bounds are on the absolute
+        value of every coordinate separately (for a trajectory in joint space:
+        on every joint), and each field has the shape ``(n_segments, dim)``.
         """
         rb = self.law.rate_bounds()
         N = self.law.N
-        v, a, j = np.empty(N), np.empty(N), np.empty(N)
+        axes = range(self.dim) if per_axis else (None,)
+        v, a, j = (np.empty((N, len(axes))) for _ in range(3))
         for k in range(N):
-            V, W, U = self._derivative_bounds(k)
             h = self.law.h[k]
             X1, X2, X3 = rb.upper[k], rb.second[k], rb.third[k]
-            v[k] = V * X1 / h
-            a[k] = (W * X1**2 + V * X2) / h**2
-            j[k] = (U * X1**3 + 3.0 * W * X1 * X2 + V * X3) / h**3
+            for i, axis in enumerate(axes):
+                V, W, U = self._derivative_bounds(k, axis)
+                v[k, i] = V * X1 / h
+                a[k, i] = (W * X1**2 + V * X2) / h**2
+                j[k, i] = (U * X1**3 + 3.0 * W * X1 * X2 + V * X3) / h**3
+        if not per_axis:
+            v, a, j = v[:, 0], a[:, 0], j[:, 0]
         return KinematicBounds(v, a, j)
 
     def time_scale_for(self, v_max=None, a_max=None, j_max=None):
@@ -225,16 +234,27 @@ class Trajectory:
         guaranteed.  It is sufficient, not the smallest possible factor; it is
         larger than 1 if the motion has to be slowed down and smaller than 1 if
         it may be sped up.  Limits that are ``None`` are ignored.
+
+        A scalar limit applies to the Euclidean norm.  A limit given as a
+        sequence with one value per coordinate applies to every coordinate
+        separately (for example joint speed and acceleration limits); if any
+        limit is given in this form, scalar limits are applied to every
+        coordinate as well.
         """
-        kb = self.kinematic_bounds()
-        c = 0.0
-        for bound, limit, power in ((kb.speed, v_max, 1.0), (kb.acceleration, a_max, 2.0), (kb.jerk, j_max, 3.0)):
-            if limit is not None:
-                if limit <= 0:
-                    raise ValueError("limits must be positive")
-                c = max(c, (float(np.max(bound)) / limit) ** (1.0 / power))
-        if c == 0.0:
+        limits = [None if x is None else np.asarray(x, float) for x in (v_max, a_max, j_max)]
+        if all(x is None for x in limits):
             raise ValueError("give at least one of v_max, a_max, j_max")
+        per_axis = any(x is not None and x.ndim > 0 for x in limits)
+        kb = self.kinematic_bounds(per_axis=per_axis)
+        c = 0.0
+        for bound, limit, power in zip((kb.speed, kb.acceleration, kb.jerk), limits, (1.0, 2.0, 3.0)):
+            if limit is None:
+                continue
+            if per_axis:
+                limit = np.broadcast_to(limit, (self.dim,))
+            if np.any(limit <= 0):
+                raise ValueError("limits must be positive")
+            c = max(c, float(np.max(np.max(bound, axis=0) / limit)) ** (1.0 / power))
         return c
 
     def scaled(self, c):
@@ -259,5 +279,5 @@ class Trajectory:
     def _geometry(self, k, xi, order):
         raise NotImplementedError
 
-    def _derivative_bounds(self, k):
+    def _derivative_bounds(self, k, axis=None):
         raise NotImplementedError

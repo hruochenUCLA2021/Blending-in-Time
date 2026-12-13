@@ -1,0 +1,28 @@
+[1] 7 via-points from inverse kinematics; largest position error 9.1e-09 m, axis error 0.0e+00 deg
+    via-points (deg):
+          0.00    90.00    90.00    90.00     0.00     0.00     0.00
+          5.08    93.45    87.44    98.98    -3.26    -2.12   -14.19
+         12.04    93.21    88.76    70.17    -1.70    -2.54   -17.25
+          2.38    79.90    96.60   104.59     6.37     5.37   -17.52
+          6.11    68.90   104.74    86.18    17.57    15.53    -6.98
+         15.82    69.80    96.77    57.83     8.86    17.09   -10.37
+          0.00    90.00    90.00    90.00     0.00     0.00     0.00
+[2] proposed method, timing A: scale factor from the bounds c = 2.2861 (total time 33.15 s); smallest factor by sampling 1.3209; ratio 1.731
+    via-point error 0.0e+00 rad; jumps at the via-points: velocity 2.0e-16, acceleration 3.1e-17; speed and acceleration at the ends 0.0e+00, 0.0e+00
+    peak joint speed (deg/s):           6.11    6.65    2.97   17.33    4.06    5.81    5.04   limit 30
+    closed-form bound (deg/s):         13.51   13.35    5.23   30.00    6.92   11.98    7.98
+    peak joint acceleration (deg/s2):   4.77    4.86    1.65   13.10    2.19    4.32    3.85   limits 115 115 143 143 143 143 143
+    closed-form bound (deg/s2):        16.12   14.20    3.82   36.91    5.02   13.13    9.14
+    largest ratio peak / bound over joints and segments: speed 0.978, acceleration 0.993
+[3] joint ranges: the enclosure of the path stays 4.1 deg inside the ranges of all joints, for every timing
+[4] cubic spline, same times: peak speed / limit 0.317, peak acceleration / limit 0.037   (proposed: 0.578, 0.092)
+[5] timing B (approach segments twice as long): scale factor from the bounds 3.2317 (total time 66.25 s); by sampling 1.4891; ratio 2.170
+    path of timing A and path of timing B: proposed, largest difference of the two path functions 0.0e+00 rad; cubic spline, flange paths differ by up to 68.7 mm (10.3 deg in joint space)
+    proposed: peak speed / limit 0.461, peak acceleration / limit 0.059;  cubic spline: 0.216, 0.016
+    lowest flange height, timing A / B (m): proposed 0.1356 / 0.1356, cubic spline 0.1464 / 0.1330
+[6] shape of the joint-space path (polygon of the via-points: 198.1 deg):
+    proposed_A  length  206.4 deg; largest distance to the chord 0.122 chord lengths; largest overshoot beyond the ends of the chord 0.000 chord lengths
+    proposed_B  length  206.4 deg; largest distance to the chord 0.122 chord lengths; largest overshoot beyond the ends of the chord 0.000 chord lengths
+    cubic_A     length  219.9 deg; largest distance to the chord 0.294 chord lengths; largest overshoot beyond the ends of the chord 0.041 chord lengths
+    cubic_B     length  269.3 deg; largest distance to the chord 0.685 chord lengths; largest overshoot beyond the ends of the chord 0.290 chord lengths
+    length of the flange path (mm): proposed 836, cubic spline 897 (timing A), 1093 (timing B)

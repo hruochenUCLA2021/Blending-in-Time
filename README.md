@@ -60,6 +60,7 @@ python3 baselines.py
 python3 g2_extension.py
 python3 certify_constants.py
 python3 make_figures.py
+python3 robot_example.py
 ```
 
 | Script | What it produces | Run time |
@@ -69,6 +70,7 @@ python3 make_figures.py
 | `g2_extension.py` | All numbers for curvature-continuous paths and the figure `fig_g2`. Writes `results/g2_extension.json` and `results/g2_extension_log.txt`. | about 90 s |
 | `certify_constants.py` | Proof, with interval arithmetic, of the values and locations of the constants of the paper and of their rounded upper bounds. Writes `results/certify_constants.json` and `results/certify_constants_log.txt`. | about 5 s |
 | `make_figures.py` | The other six figures of the paper. It reads `results/tightness.npz`, so run `verify.py` first. | about 5 s |
+| `robot_example.py` | The example with a seven-joint robot arm (AgileX NERO, kinematic simulation): joint-space via-points from inverse kinematics, limits guaranteed by the bounds per joint, comparison with a cubic spline in joint space, and the figure `fig_robot`. Writes `results/robot_example.json` and `results/robot_example_log.txt`. It uses the toolbox in `c2timelaw/`. | about 10 s |
 
 `timelaw.py` is the closed-form evaluator that these scripts share. It was
 written independently of the toolbox, and the tests of the toolbox compare the

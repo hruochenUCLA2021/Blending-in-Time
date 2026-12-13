@@ -157,8 +157,9 @@ class YukselTrajectory(Trajectory):
         pts.append(self._p1[k])
         return np.array(pts)
 
-    def _derivative_bounds(self, k):
-        n = np.linalg.norm
+    def _derivative_bounds(self, k, axis=None):
+        # the bounds hold for every seminorm; axis selects the absolute value of one coordinate
+        n = np.linalg.norm if axis is None else (lambda v: abs(float(v[axis])))
         p0, p1 = self._p0[k], self._p1[k]
         arcs = [q for q in (self._qplus[k], self._qminus[k]) if not np.isnan(q[0])]
         ne = n(self._e[k])

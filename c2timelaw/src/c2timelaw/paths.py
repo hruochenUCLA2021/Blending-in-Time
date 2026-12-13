@@ -46,13 +46,15 @@ class BezierSegment:
         basis = np.stack([comb(m, i) * v**i * (1 - v) ** (m - i) for i in range(m + 1)], axis=1)
         return factorial(n) / factorial(m) * basis @ c
 
-    def derivative_bounds(self):
+    def derivative_bounds(self, axis=None):
+        """Upper bounds on the first three derivatives: of their norms, or of coordinate ``axis`` if given."""
         n = self.degree
         out = []
         for o in (1, 2, 3):
             c = self._diff[o]
             scale = factorial(n) / factorial(n - o) if o <= n else 0.0
-            out.append(scale * float(np.max(np.linalg.norm(c, axis=1))) if len(c) else 0.0)
+            size = np.linalg.norm(c, axis=1) if axis is None else np.abs(c[:, axis])
+            out.append(scale * float(np.max(size)) if len(c) else 0.0)
         return tuple(out)
 
     def hull_points(self):
@@ -68,7 +70,9 @@ class FunctionSegment:
     ``f``, ``df``, ``d2f`` (and optionally ``d3f``) take an array ``v`` of
     local parameters in [0, 1] and return an array of shape ``(len(v), dim)``.
     ``bounds=(V, W, U)`` are optional upper bounds on the norms of the first
-    three derivatives; they are needed only for ``kinematic_bounds``.
+    three derivatives; they are needed only for ``kinematic_bounds``.  For
+    bounds per coordinate (``kinematic_bounds(per_axis=True)``), give each of
+    V, W, U as a sequence with one bound per coordinate.
     """
 
     def __init__(self, f, df, d2f, d3f=None, bounds=None):
@@ -83,10 +87,14 @@ class FunctionSegment:
         out = np.asarray(self._f[order](v), float)
         return out.reshape(v.size, -1)
 
-    def derivative_bounds(self):
+    def derivative_bounds(self, axis=None):
         if self._bounds is None:
             raise ValueError("no derivative bounds were given for this segment (argument bounds=(V, W, U))")
-        return tuple(self._bounds)
+        if axis is None:
+            return tuple(float(np.linalg.norm(b)) if np.ndim(b) else float(b) for b in self._bounds)
+        if any(np.ndim(b) == 0 for b in self._bounds):
+            raise ValueError("bounds per coordinate need bounds=(V, W, U) with one value per coordinate in each entry")
+        return tuple(float(np.asarray(b, float)[axis]) for b in self._bounds)
 
 
 def beta_spline(control_points, beta1=1.0, beta2=0.0, closed=False):

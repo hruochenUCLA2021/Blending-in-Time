@@ -138,12 +138,12 @@ class G2Trajectory(Trajectory):
             raise ValueError("segment %d does not provide hull_points()" % k)
         return np.asarray(seg.hull_points(), float)
 
-    def _derivative_bounds(self, k):
+    def _derivative_bounds(self, k, axis=None):
         seg = self.segments[k]
         if not hasattr(seg, "derivative_bounds"):
             raise ValueError("segment %d does not provide derivative_bounds(); the kinematic bounds need "
                              "upper bounds on its first three derivatives" % k)
-        return seg.derivative_bounds()
+        return seg.derivative_bounds() if axis is None else seg.derivative_bounds(axis=axis)
 
     def with_times(self, times):
         return G2Trajectory(self.segments, times, theta=self._theta_input, closed=self.closed,
